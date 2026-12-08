@@ -9,5 +9,34 @@
   "harness_revision": "e23bd358a985e46c85333ec5d51cdba90b7c58e2",
   "repository": "lean4human/L4H-20261208-031402-C9DC-Nonnesting123Enumeration",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "For each $n\\ge 0$, let $c_n(123)$ count words on $\\{1,\\ldots,n\\}$ in which each letter occurs exactly twice. Require the word to be nonnesting, meaning it contains neither $1221$ nor $2112$ as a classical pattern. Also require it to avoid $123$, meaning there are no indices $i<j<k$ with $w_i<w_j<w_k$.\n\nFind an expression for $c_n(123)$. The Lean target verifies Eric Cowan's formula for the ordinary generating function $C(z)=\\sum_{n\\ge0}c_n(123)z^n$:\n\n$$\nC(z)=1+\\frac{z(1+U)}{2-z(1+U)(1+V)},\\qquad\nU=1+3z+zU^2,\\qquad V=1+zV^2.\n$$\n\nHere $U,V\\in\\mathbb{Q}[[z]]$ are the branches with $U(0)=V(0)=1$. The empty word gives $c_0(123)=1$. The question in §4 asks for the expression, and Cowan's Theorem 1.1 supplies the displayed formula.",
+          "title": "Elizalde–Luo Problem 1 on enumerating 123-avoiding nonnesting permutations",
+          "value": "The algebraic generating function determines the exact number of nonnesting words avoiding a strictly increasing subsequence of length three at every size, and yields a coefficient recurrence from two quadratic power series."
+        },
+        "zh": {
+          "statement": "对每个 $n\\ge 0$，考虑字母取自 $\\{1,\\ldots,n\\}$、每个字母恰出现两次的词。要求词是非嵌套的，即避免经典模式 $1221$ 和 $2112$。再要求词避免 $123$，即不存在满足 $w_i<w_j<w_k$ 的下标 $i<j<k$。记这样的词数为 $c_n(123)$。\n\n求 $c_n(123)$ 的表达式。Lean 目标验证 Eric Cowan 给出的普通生成函数 $C(z)=\\sum_{n\\ge0}c_n(123)z^n$：\n\n$$\nC(z)=1+\\frac{z(1+U)}{2-z(1+U)(1+V)},\\qquad\nU=1+3z+zU^2,\\qquad V=1+zV^2.\n$$\n\n其中 $U,V\\in\\mathbb{Q}[[z]]$ 取常数项均为 $1$ 的分支。空词给出 $c_0(123)=1$。原论文第 4 节提出求表达式的问题，Cowan 的定理 1.1 给出上式。",
+          "title": "Elizalde–Luo 第 4 节问题 1：避免 123 的非嵌套排列计数",
+          "value": "该代数生成函数确定每个规模下避免长度为三的严格递增子序列的非嵌套排列数，并可由两个二次幂级数导出系数递推。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Sergi Elizalde",
+          "Amya Luo"
+        ],
+        "locator": "arXiv:2412.00336v6, §4, Problem 1, p. 36 in the journal layout. Exact question: Find an expression for c_n(123). Cowan, arXiv:2608.21680v2, Theorem 1.1, supplies the formula used by the Lean target.",
+        "path": "README.md",
+        "prior_credit": "Elizalde and Luo first asked the 123 subquestion in arXiv:2412.00336v1 (2024) and retained it as Problem 1 in v6. Eric Cowan solved it with an explicit ordinary generating function in arXiv:2608.21680v2, Theorem 1.1 and §§3–5. Archer and Laudone's 2025 result covers the separate symmetry class of 231.",
+        "revision": "1588670854904759994c8127177b7a60c6faa44d",
+        "sha256": "05bdb8592a2e548068f51b6ad7073c3ae9cae3100ec41b35e6ee190d118c8f81"
+      },
+      "state": "preparing",
+      "target_digest": "7d626897b2a6512b3ca231e6866509ab3edeb9b04189ba3824924acea03a06f8"
+    }
+  }
 }
