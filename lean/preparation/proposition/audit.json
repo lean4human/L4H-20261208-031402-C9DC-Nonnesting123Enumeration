@@ -1,0 +1,85 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "For n=0 the empty function is unique. For n=1 the only word is 11.",
+      "clause": "doubled-words",
+      "conclusion": "The admissible underlying multiset is exactly {1,1,…,n,n}.",
+      "definitions": "A word is indexed by Fin (2*n) with values in Fin n; both finite types are zero-based.",
+      "dependencies": "Finite functions and fiber cardinality from Mathlib.",
+      "hypotheses": "Every label has a fiber of cardinality exactly two.",
+      "nonvacuity": "All labels may occur in adjacent pairs; exactly twice is attainable for every n.",
+      "quantifiers": "All natural sizes and every label at that size.",
+      "scope_and_credit": "Elizalde–Luo §1 defines the doubled multiset, also used by Cowan §1.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "There is no four-position nesting witness for n<2.",
+      "clause": "nonnesting",
+      "conclusion": "The implication excludes distinct nested labels and permits crossing arcs.",
+      "definitions": "An outer equal pair and an inner equal pair with distinct labels standardize to 1221 or 2112.",
+      "dependencies": "Strict order on Fin and pair equalities; no extra hypothesis.",
+      "hypotheses": "The indices need not be adjacent. Multiplicity two makes these positions the endpoints of the two arcs.",
+      "nonvacuity": "For two labels, 1212 is nonnesting and 1221 is excluded.",
+      "quantifiers": "All four strictly ordered positions at all sizes.",
+      "scope_and_credit": "Elizalde–Luo §1 and Cowan §1 give these same two forbidden patterns for nonnesting.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The pattern cannot occur for n<3; at n=3, 112233 is excluded.",
+      "clause": "avoid-123",
+      "conclusion": "No subsequence of three positions has strictly increasing labels.",
+      "definitions": "Strict inequalities describe the order type 123 and require three different labels.",
+      "dependencies": "The linear order on Fin agrees with the original order of labels after adding one.",
+      "hypotheses": "The test applies on every subsequence, irrespective of gaps.",
+      "nonvacuity": "At n=3 the doubled word 332211 passes the actual test.",
+      "quantifiers": "All ordered triples at every n.",
+      "scope_and_credit": "Elizalde–Luo §2.1 and §4 Problem 1. The 321 version is equivalent under reversal.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty word contributes one to degree zero.",
+      "clause": "exact-coefficients",
+      "conclusion": "The coefficient is literally c_n(123). There is no finite cutoff or exponential normalization.",
+      "definitions": "Nat.card counts the entire subtype and its natural count embeds exactly in ℚ.",
+      "dependencies": "PowerSeries.mk and finite cardinality from Mathlib.",
+      "hypotheses": "All doubled-word, nonnesting and 123 restrictions appear in the subtype.",
+      "nonvacuity": "Every subtype is finite, and at each n it contains the decreasing doubled word.",
+      "quantifiers": "A coefficient is specified for every natural degree n.",
+      "scope_and_credit": "The enumerative question is Elizalde–Luo's. The formula is Cowan's.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "U(0)=V(0)=1 and the recurrences give [z]U=4 and [z]V=1.",
+      "clause": "series-branches",
+      "conclusion": "Recursion at degree d+1 only uses coefficients through degree d and determines the branches uniquely.",
+      "definitions": "z is X and coefficient zero fixes the stated branch for each series.",
+      "dependencies": "Mathlib formal series over ℚ; no analytic convergence assumption.",
+      "hypotheses": "Both quadratic recurrences from the displayed source formula are imposed simultaneously.",
+      "nonvacuity": "Triangular recursion over ℚ constructs each witness for all degrees.",
+      "quantifiers": "Two existential witnesses are full formal power series.",
+      "scope_and_credit": "Cowan, Theorem 1.1, with the same equations and branch conditions.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The constant-coefficient equation is 2(C(0)−1)=0, compatible with the unique empty word.",
+      "clause": "generating-function",
+      "conclusion": "Multiplication and division by that unit convert between the frozen identity and Cowan's formula in both directions.",
+      "definitions": "C is the exact cardinality series, z is X, and U,V are the specified formal branches.",
+      "dependencies": "Mathlib operations on PowerSeries ℚ. No finite experimental bound enters the target.",
+      "hypotheses": "The denominator's constant coefficient is 2 in ℚ, so it is a formal series unit.",
+      "nonvacuity": "The denominator is invertible and the auxiliary series are uniquely determined, so the identity prescribes C completely.",
+      "quantifiers": "One identity of full formal series, hence equality coefficient by coefficient at every n.",
+      "scope_and_credit": "Elizalde–Luo §4 Problem 1 asks for the expression. Cowan Theorem 1.1 and §§3–5 supply it.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a9d47e32f460a48d0ffb2dfe2d5c27db378942a478e5b3ec59ff3f27ea74867c",
+  "repository": "lean4human/L4H-20261208-031402-C9DC-Nonnesting123Enumeration",
+  "reviewer_operation": "site-review-4xJmoUW2-sIAJQnNpKT6eaGMKXRtbSn0Ldgo3mOIveI",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Elizalde–Luo, arXiv:2412.00336v6, §4, printed Problem 1, https://arxiv.org/html/2412.00336v6#Thmproblem1. Its exact question is “Find an expression for c_n(123).” Sections 1 and 2.1 define the counting class. Cowan gives the formula in Theorem 1.1 of arXiv:2608.21680v2, https://arxiv.org/html/2608.21680v2#S1.Thmtheorem1. n ranges over all natural numbers. A size-n word is a function from Fin (2 * n) to Fin n. Adding one to positions and values gives exactly the paper's indexing and alphabet. The equality of power series is over ℚ and determines every coefficient. Classical pattern occurrences are order- and equality-preserving subsequences. A nonnesting word has no distinct-label pair nested inside another. This forbids exactly 1221 and 2112. The additional forbidden pattern is the strict increasing triple 123. Each label appears exactly twice. The pair and triple tests range over all strictly ordered indices with no adjacency hypothesis. A nested pair requires two distinct labels, and a 123 occurrence requires three distinct labels. For the counting series C, there exist U and V in ℚ[[z]] with constant term 1 such that U=1+3z+zU², V=1+zV² and (C−1)(2−z(1+U)(1+V))=z(1+U). This gives an expression for c_n(123) at every n as the ordinary coefficient of C. The constant term 2 makes the cleared denominator a unit. The z factor makes both auxiliary recurrences triangular in degree and determines their unique formal branches. Thus the identity is equivalent to Cowan’s quotient formula, whose coefficients are the exact counts requested in the original open question. At n=0 there is exactly one empty word and all three restrictions are vacuous. C(0)=1, U(0)=V(0)=1, and the denominator has constant coefficient 2. The range is unbounded. The source's n=1 through n=8 values are examples. The original question and 123 subquestion of v1 concern the single pattern 123. Reversal or complementation gives the equivalent nonnesting 321 question in Archer–Laudone §5 and Cowan Corollary 1.4. The 132 symmetry class, the noncrossing 321 question, and the Table 4 length-four pattern sets have distinct scope. Sergi Elizalde and Amya Luo posed the 123 subquestion in arXiv:2412.00336v1 (2024) and retained it in v6 as §4 Problem 1. Eric Cowan supplied the ordinary generating function and its proof in arXiv:2608.21680v2, Theorem 1.1 and §§3–5. Archer and Laudone solved the distinct 132/231 class.",
+  "source_digest": "05bdb8592a2e548068f51b6ad7073c3ae9cae3100ec41b35e6ee190d118c8f81",
+  "target_id": "proposition"
+}
