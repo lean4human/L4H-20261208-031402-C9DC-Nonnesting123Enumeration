@@ -1,0 +1,106 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $n\\ge 0$, let $c_n(123)$ count words on $\\{1,\\ldots,n\\}$ in which each letter occurs exactly twice.",
+      "id": "doubled-words",
+      "lean_fragment": "∀ a : Fin n, Nat.card {i : Fin (2 * n) // w i = a} = 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Require the word to be nonnesting, meaning it contains neither $1221$ nor $2112$ as a classical pattern.",
+      "id": "nonnesting",
+      "lean_fragment": "∀ i j k l : Fin (2 * n), i < j → j < k → k < l →\n    w i = w l → w j = w k → w i = w j",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Also require it to avoid $123$, meaning there are no indices $i<j<k$ with $w_i<w_j<w_k$.",
+      "id": "avoid-123",
+      "lean_fragment": "∀ i j k : Fin (2 * n), i < j → j < k → ¬ (w i < w j ∧ w j < w k)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Find an expression for $c_n(123)$. The Lean target verifies Eric Cowan's formula for the ordinary generating function $C(z)=\\sum_{n\\ge0}c_n(123)z^n$:",
+      "id": "exact-coefficients",
+      "lean_fragment": "PowerSeries.mk (fun n => (Nat.card {w : Fin (2 * n) → Fin n // isNonnesting123Word w} : ℚ))",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Here $U,V\\in\\mathbb{Q}[[z]]$ are the branches with $U(0)=V(0)=1$.",
+      "id": "series-branches",
+      "lean_fragment": "∃ U V : PowerSeries ℚ,\n    PowerSeries.constantCoeff U = 1 ∧\n    PowerSeries.constantCoeff V = 1 ∧\n    U = 1 + 3 * z + z * U ^ 2 ∧\n    V = 1 + z * V ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "C(z)=1+\\frac{z(1+U)}{2-z(1+U)(1+V)},\\qquad",
+      "id": "generating-function",
+      "lean_fragment": "(nonnesting123Series - 1) * (2 - z * (1 + U) * (1 + V)) = z * (1 + U)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-1588670854904759994c8127177b7a60c6faa44d",
+  "reading": {
+    "en": {
+      "contribution": "An ordinary generating function represents the exact number of such words for every size, including the empty word. Its auxiliary quadratic series permit coefficient recursion.",
+      "credit": "Sergi Elizalde and Amya Luo posed the 123 subquestion in arXiv:2412.00336v1 (2024) and retained it in v6 as §4 Problem 1. Eric Cowan supplied the ordinary generating function and its proof in arXiv:2608.21680v2, Theorem 1.1 and §§3–5. Archer and Laudone solved the distinct 132/231 class.",
+      "motivation": "Single-pattern avoidance on doubled nonnesting words reduces by symmetry to two cases. The problem asks for the exact count in the case of the increasing triple.",
+      "statement": "For each $n\\ge 0$, let $c_n(123)$ count words on $\\{1,\\ldots,n\\}$ in which each letter occurs exactly twice. Require the word to be nonnesting, meaning it contains neither $1221$ nor $2112$ as a classical pattern. Also require it to avoid $123$, meaning there are no indices $i<j<k$ with $w_i<w_j<w_k$.\n\nFind an expression for $c_n(123)$. The Lean target verifies Eric Cowan's formula for the ordinary generating function $C(z)=\\sum_{n\\ge0}c_n(123)z^n$:\n\n$$\nC(z)=1+\\frac{z(1+U)}{2-z(1+U)(1+V)},\\qquad\nU=1+3z+zU^2,\\qquad V=1+zV^2.\n$$\n\nHere $U,V\\in\\mathbb{Q}[[z]]$ are the branches with $U(0)=V(0)=1$. The empty word gives $c_0(123)=1$. The question in §4 asks for the expression, and Cowan's Theorem 1.1 supplies the displayed formula.",
+      "title": "Elizalde–Luo Problem 1 on enumerating 123-avoiding nonnesting permutations"
+    },
+    "zh": {
+      "contribution": "普通生成函数确定任意规模的精确计数，包含唯一空词。两个辅助二次幂级数给出系数递推。",
+      "credit": "Sergi Elizalde 与 Amya Luo 于 2024 年的 arXiv v1 提出 123 子问，v6 保留为第 4 节问题 1。Eric Cowan 在 arXiv:2608.21680v2 定理 1.1 及第 3–5 节给出并证明所用公式。Archer 与 Laudone 的解答属于另一对称类 132/231。",
+      "motivation": "双重多重集上的非嵌套排列在单模式回避下由对称性归为两类。本题求严格递增长度三的回避类的精确计数。",
+      "statement": "对每个 $n\\ge 0$，考虑字母取自 $\\{1,\\ldots,n\\}$、每个字母恰出现两次的词。要求词是非嵌套的，即避免经典模式 $1221$ 和 $2112$。再要求词避免 $123$，即不存在满足 $w_i<w_j<w_k$ 的下标 $i<j<k$。记这样的词数为 $c_n(123)$。\n\n求 $c_n(123)$ 的表达式。Lean 目标验证 Eric Cowan 给出的普通生成函数 $C(z)=\\sum_{n\\ge0}c_n(123)z^n$：\n\n$$\nC(z)=1+\\frac{z(1+U)}{2-z(1+U)(1+V)},\\qquad\nU=1+3z+zU^2,\\qquad V=1+zV^2.\n$$\n\n其中 $U,V\\in\\mathbb{Q}[[z]]$ 取常数项均为 $1$ 的分支。空词给出 $c_0(123)=1$。原论文第 4 节提出求表达式的问题，Cowan 的定理 1.1 给出上式。",
+      "title": "Elizalde–Luo 第 4 节问题 1：避免 123 的非嵌套排列计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261208-031402-C9DC-Nonnesting123Enumeration",
+  "review_scope": {
+    "boundary_cases": "At n=0 there is exactly one empty word and all three restrictions are vacuous. C(0)=1, U(0)=V(0)=1, and the denominator has constant coefficient 2. The range is unbounded. The source's n=1 through n=8 values are examples.",
+    "correspondence": {
+      "conclusion": "For the counting series C, there exist U and V in ℚ[[z]] with constant term 1 such that U=1+3z+zU², V=1+zV² and (C−1)(2−z(1+U)(1+V))=z(1+U). This gives an expression for c_n(123) at every n as the ordinary coefficient of C.",
+      "correspondence": "The constant term 2 makes the cleared denominator a unit. The z factor makes both auxiliary recurrences triangular in degree and determines their unique formal branches. Thus the identity is equivalent to Cowan’s quotient formula, whose coefficients are the exact counts requested in the original open question.",
+      "definitions": "Classical pattern occurrences are order- and equality-preserving subsequences. A nonnesting word has no distinct-label pair nested inside another. This forbids exactly 1221 and 2112. The additional forbidden pattern is the strict increasing triple 123.",
+      "hypotheses": "Each label appears exactly twice. The pair and triple tests range over all strictly ordered indices with no adjacency hypothesis. A nested pair requires two distinct labels, and a 123 occurrence requires three distinct labels.",
+      "reviewer": "site-review-4xJmoUW2-sIAJQnNpKT6eaGMKXRtbSn0Ldgo3mOIveI",
+      "scope": "The original question and 123 subquestion of v1 concern the single pattern 123. Reversal or complementation gives the equivalent nonnesting 321 question in Archer–Laudone §5 and Cowan Corollary 1.4. The 132 symmetry class, the noncrossing 321 question, and the Table 4 length-four pattern sets have distinct scope.",
+      "source_statement": "Elizalde–Luo, arXiv:2412.00336v6, §4, printed Problem 1, https://arxiv.org/html/2412.00336v6#Thmproblem1. Its exact question is “Find an expression for c_n(123).” Sections 1 and 2.1 define the counting class. Cowan gives the formula in Theorem 1.1 of arXiv:2608.21680v2, https://arxiv.org/html/2608.21680v2#S1.Thmtheorem1."
+    },
+    "dependencies": "The frozen target imports Mathlib for Fin, Nat.card and rational formal power series. Lean v4.35.0 elaborated the byte-identical target with read-only cache package revisions verified against the topic manifest. Cowan is credited for the written solution. No fixed formal proof of the counting identity was identified.",
+    "domains": "n ranges over all natural numbers. A size-n word is a function from Fin (2 * n) to Fin n. Adding one to positions and values gives exactly the paper's indexing and alphabet. The equality of power series is over ℚ and determines every coefficient.",
+    "nonvacuity": "The counted set is directly defined and finite for each n. The weakly decreasing doubled word n,n,…,1,1 is an admissible witness at every positive size. The identity specifies the actual cardinality at every degree.",
+    "preparer": "site-publication-1588670854904759994c8127177b7a60c6faa44d",
+    "reviewer": "site-review-4xJmoUW2-sIAJQnNpKT6eaGMKXRtbSn0Ldgo3mOIveI",
+    "source_sha256": "05bdb8592a2e548068f51b6ad7073c3ae9cae3100ec41b35e6ee190d118c8f81",
+    "target_digest": "7d626897b2a6512b3ca231e6866509ab3edeb9b04189ba3824924acea03a06f8"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Sergi Elizalde",
+      "Amya Luo"
+    ],
+    "locator": "arXiv:2412.00336v6, §4, Problem 1, p. 36 in the journal layout. Exact question: Find an expression for c_n(123). Cowan, arXiv:2608.21680v2, Theorem 1.1, supplies the formula used by the Lean target.",
+    "path": "README.md",
+    "prior_credit": "Elizalde and Luo first asked the 123 subquestion in arXiv:2412.00336v1 (2024) and retained it as Problem 1 in v6. Eric Cowan solved it with an explicit ordinary generating function in arXiv:2608.21680v2, Theorem 1.1 and §§3–5. Archer and Laudone's 2025 result covers the separate symmetry class of 231.",
+    "revision": "1588670854904759994c8127177b7a60c6faa44d",
+    "sha256": "05bdb8592a2e548068f51b6ad7073c3ae9cae3100ec41b35e6ee190d118c8f81"
+  },
+  "source_digest": "05bdb8592a2e548068f51b6ad7073c3ae9cae3100ec41b35e6ee190d118c8f81",
+  "sources": {
+    "README.md": {
+      "sha256": "05bdb8592a2e548068f51b6ad7073c3ae9cae3100ec41b35e6ee190d118c8f81"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Doubled words with no nested equal-letter pairs and no increasing triple.\nPositions and labels are shifted down by one from the labels and positions in the paper. -/\ndef isNonnesting123Word {n : ℕ} (w : Fin (2 * n) → Fin n) : Prop :=\n  (∀ a : Fin n, Nat.card {i : Fin (2 * n) // w i = a} = 2) ∧\n  (∀ i j k l : Fin (2 * n), i < j → j < k → k < l →\n    w i = w l → w j = w k → w i = w j) ∧\n  (∀ i j k : Fin (2 * n), i < j → j < k → ¬ (w i < w j ∧ w j < w k))\n\n/-- The coefficient at degree n counts the size-n words, including the empty word. -/\nnoncomputable def nonnesting123Series : PowerSeries ℚ :=\n  PowerSeries.mk (fun n => (Nat.card {w : Fin (2 * n) → Fin n // isNonnesting123Word w} : ℚ))\n\n/-- Elizalde–Luo's question, with the formula of Cowan, Theorem 1.1.\nThe denominator in the paper has degree-zero coefficient 2, so it is a unit over ℚ. -/\ndef wishpool_target_prop : Prop :=\n  let z : PowerSeries ℚ := PowerSeries.X\n  ∃ U V : PowerSeries ℚ,\n    PowerSeries.constantCoeff U = 1 ∧\n    PowerSeries.constantCoeff V = 1 ∧\n    U = 1 + 3 * z + z * U ^ 2 ∧\n    V = 1 + z * V ^ 2 ∧\n    (nonnesting123Series - 1) * (2 - z * (1 + U) * (1 + V)) = z * (1 + U)\n",
+    "state": "preparing",
+    "target_digest": "7d626897b2a6512b3ca231e6866509ab3edeb9b04189ba3824924acea03a06f8"
+  },
+  "target_id": "proposition"
+}

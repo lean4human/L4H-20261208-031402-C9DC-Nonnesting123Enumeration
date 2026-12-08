@@ -24,6 +24,30 @@
           "value": "该代数生成函数确定每个规模下避免长度为三的严格递增子序列的非嵌套排列数，并可由两个二次幂级数导出系数递推。"
         }
       },
+      "review": {
+        "boundary_cases": "At n=0 there is exactly one empty word and all three restrictions are vacuous. C(0)=1, U(0)=V(0)=1, and the denominator has constant coefficient 2. The range is unbounded. The source's n=1 through n=8 values are examples.",
+        "correspondence": {
+          "conclusion": "For the counting series C, there exist U and V in ℚ[[z]] with constant term 1 such that U=1+3z+zU², V=1+zV² and (C−1)(2−z(1+U)(1+V))=z(1+U). This gives an expression for c_n(123) at every n as the ordinary coefficient of C.",
+          "correspondence": "The constant term 2 makes the cleared denominator a unit. The z factor makes both auxiliary recurrences triangular in degree and determines their unique formal branches. Thus the identity is equivalent to Cowan’s quotient formula, whose coefficients are the exact counts requested in the original open question.",
+          "definitions": "Classical pattern occurrences are order- and equality-preserving subsequences. A nonnesting word has no distinct-label pair nested inside another. This forbids exactly 1221 and 2112. The additional forbidden pattern is the strict increasing triple 123.",
+          "hypotheses": "Each label appears exactly twice. The pair and triple tests range over all strictly ordered indices with no adjacency hypothesis. A nested pair requires two distinct labels, and a 123 occurrence requires three distinct labels.",
+          "reviewer": "site-review-4xJmoUW2-sIAJQnNpKT6eaGMKXRtbSn0Ldgo3mOIveI",
+          "scope": "The original question and 123 subquestion of v1 concern the single pattern 123. Reversal or complementation gives the equivalent nonnesting 321 question in Archer–Laudone §5 and Cowan Corollary 1.4. The 132 symmetry class, the noncrossing 321 question, and the Table 4 length-four pattern sets have distinct scope.",
+          "source_statement": "Elizalde–Luo, arXiv:2412.00336v6, §4, printed Problem 1, https://arxiv.org/html/2412.00336v6#Thmproblem1. Its exact question is “Find an expression for c_n(123).” Sections 1 and 2.1 define the counting class. Cowan gives the formula in Theorem 1.1 of arXiv:2608.21680v2, https://arxiv.org/html/2608.21680v2#S1.Thmtheorem1."
+        },
+        "dependencies": "The frozen target imports Mathlib for Fin, Nat.card and rational formal power series. Lean v4.35.0 elaborated the byte-identical target with read-only cache package revisions verified against the topic manifest. Cowan is credited for the written solution. No fixed formal proof of the counting identity was identified.",
+        "domains": "n ranges over all natural numbers. A size-n word is a function from Fin (2 * n) to Fin n. Adding one to positions and values gives exactly the paper's indexing and alphabet. The equality of power series is over ℚ and determines every coefficient.",
+        "evidence": {
+          "audit_sha256": "eb83e67ca36134ccb8bbb4aabec58991649f4d0e32dcd57ef990186b81ecdf06",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a9d47e32f460a48d0ffb2dfe2d5c27db378942a478e5b3ec59ff3f27ea74867c"
+        },
+        "nonvacuity": "The counted set is directly defined and finite for each n. The weakly decreasing doubled word n,n,…,1,1 is an admissible witness at every positive size. The identity specifies the actual cardinality at every degree.",
+        "preparer": "site-publication-1588670854904759994c8127177b7a60c6faa44d",
+        "reviewer": "site-review-4xJmoUW2-sIAJQnNpKT6eaGMKXRtbSn0Ldgo3mOIveI",
+        "source_sha256": "05bdb8592a2e548068f51b6ad7073c3ae9cae3100ec41b35e6ee190d118c8f81",
+        "target_digest": "7d626897b2a6512b3ca231e6866509ab3edeb9b04189ba3824924acea03a06f8"
+      },
       "source": {
         "authors": [
           "Sergi Elizalde",
@@ -35,7 +59,7 @@
         "revision": "1588670854904759994c8127177b7a60c6faa44d",
         "sha256": "05bdb8592a2e548068f51b6ad7073c3ae9cae3100ec41b35e6ee190d118c8f81"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7d626897b2a6512b3ca231e6866509ab3edeb9b04189ba3824924acea03a06f8"
     }
   }
